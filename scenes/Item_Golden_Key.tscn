@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c6u08pcw8ovg4"]
+
+[ext_resource type="Script" path="res://scenes/pickupable.gd" id="1_pickupable"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_n6g4d"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ja0g7"]
+albedo_color = Color(1, 0.84, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="PickupableItem" type="Node3D"]
+script = ExtResource("1_pickupable")
+item_name = "Golden Key"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_n6g4d")
+material_override = SubResource("StandardMaterial3D_ja0g7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D")

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b8x6cyky2yan"]
+
+[ext_resource type="Script" path="res://scenes/health_potion.gd" id="1_potion"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_potion"]
+radius = 0.15
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_potion"]
+albedo_color = Color(1, 0.2, 0.2, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_potion"]
+radius = 0.15
+height = 0.4
+
+[node name="HealthPotion" type="Node3D"]
+script = ExtResource("1_potion")
+item_name = "Health Potion"
+health_restore = 25
+bottle_color = Color(1, 0.2, 0.2, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_potion")
+material_override = SubResource("StandardMaterial3D_potion")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("CapsuleShape3D_potion")

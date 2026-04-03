@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dltqory4o1xju"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xnt5j"]
+albedo_color = Color(0.65882355, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cb4d4"]
+albedo_color = Color(0.65882355, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yg70b"]
+albedo_color = Color(0.65882355, 1, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sj5r2"]
+material = SubResource("StandardMaterial3D_yg70b")
+size = Vector2(10, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_phifv"]
+size = Vector3(50, 0, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8x8vc"]
+albedo_color = Color(0.65882355, 1, 1, 1)
+
+[node name="World 1" type="Node3D" unique_id=1082223917]
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1094977175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.5, 5)
+use_collision = true
+material = SubResource("StandardMaterial3D_xnt5j")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1899772411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.5, 5)
+use_collision = true
+material = SubResource("StandardMaterial3D_cb4d4")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=947062162]
+
+[node name="Ground" type="MeshInstance3D" parent="CSGCombiner3D" unique_id=1125718910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+mesh = SubResource("PlaneMesh_sj5r2")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGCombiner3D/Ground" unique_id=2022731336]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCombiner3D/Ground/StaticBody3D" unique_id=363257170]
+shape = SubResource("BoxShape3D_phifv")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2028413057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -2.5, 5)
+size = Vector3(5, 5, 10)
+
+[node name="Room 1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=706515461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+use_collision = true
+flip_faces = true
+size = Vector3(20, 10, 20)
+material = SubResource("StandardMaterial3D_8x8vc")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=218435674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.7144, 0.0330887)
+light_energy = 20.0
+omni_range = 50.0

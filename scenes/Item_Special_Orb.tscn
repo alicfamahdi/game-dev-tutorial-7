@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ca0w23lspnwmu"]
+
+[ext_resource type="Script" path="res://scenes/special_item.gd" id="1_special"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_abc12"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_special"]
+albedo_color = Color(0.2, 0.8, 1, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D"]
+radius = 0.25
+
+[node name="SpecialItem" type="Node3D"]
+script = ExtResource("1_special")
+item_name = "Glowing Orb"
+glow_color = Color(0.2, 0.8, 1, 1)
+spin_speed = 3.0
+special_effect = "healing"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_abc12")
+material_override = SubResource("StandardMaterial3D_special")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("SphereShape3D")

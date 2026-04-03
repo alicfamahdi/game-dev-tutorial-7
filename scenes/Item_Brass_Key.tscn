@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dvf60lpw2xwxo"]
+
+[ext_resource type="Script" path="res://scenes/key_item.gd" id="1_key"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_key"]
+size = Vector3(0.15, 0.3, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_key"]
+albedo_color = Color(0.8, 0.7, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_key"]
+size = Vector3(0.15, 0.3, 0.05)
+
+[node name="KeyItem" type="Node3D"]
+script = ExtResource("1_key")
+item_name = "Brass Key"
+key_type = "brass"
+key_icon = "🔑"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_key")
+material_override = SubResource("StandardMaterial3D_key")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_key")
